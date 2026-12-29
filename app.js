@@ -1,3 +1,4 @@
+import { fetchData } from "./scripts/fetchData.js";
 import counterWrapper from "./scripts/secretwarsCounter.js";
 
 counterWrapper();
@@ -7,3 +8,4 @@ const toggleBtn = document.getElementById("navToggle");
 toggleBtn.addEventListener("click", () => {
   nav.classList.toggle("active");
 });
+fetchData();
