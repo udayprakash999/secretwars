@@ -1,4 +1,32 @@
-main{
-    width: 100%;
-    height: 300vh;
+main {
+  width: 100%;
+  height: 300vh;
+}
+#movieTimeline {
+  width: 100%;
+}
+#movieWrapper {
+  width: 90%;
+  margin: auto;
+  display: flex;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+.card {
+  width: 30%;
+}
+.profile {
+  width: 100%;
+  height: 85%;
+  overflow-y: hidden;
+}
+.card img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3/4;
+}
+.desc {
+  width: 100%;
+  height: 15%;
+  background: black;
 }

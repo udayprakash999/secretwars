@@ -1,35 +1,62 @@
 const url = `https://mcuapi.up.railway.app/api/v1/movies?page=1&limit=100`;
 const movieWrapper = document.getElementById("movieWrapper");
-async function fetchData() {
+async function fetchData(name) {
+  console.log(name);
+
   const response = await fetch(url);
   const result = await response.json();
   //   const  = result.data;
   const allMovies = [...result.data]
     .sort((a, b) => new Date(a.release_date) - new Date(b.release_date))
     .filter((movie) => movie.release_date !== null);
-  const mcuMovies = allMovies.filter((movie) => movie.is_mcu);
-  const phase1 = allMovies.filter((movie) => movie.phase === 1);
-  const phase2 = allMovies.filter((movie) => movie.phase === 2);
-  const phase3 = allMovies.filter((movie) => movie.phase === 3);
-  const phase4 = allMovies.filter((movie) => movie.phase === 4);
-  const phase5 = allMovies.filter((movie) => movie.phase === 5);
-  const phase6 = allMovies.filter((movie) => movie.phase === 6);
-  const xmen = allMovies.filter(
-    (movie) => movie.continuity === "X-Men Universe",
-  );
-  const spiderverse = allMovies.filter(
-    (movie) => movie.continuity === "Sony Spider-Man Universe",
-  );
-  console.log(phase1);
-  console.log(phase2);
-  console.log(phase3);
-  console.log(phase4);
-  console.log(phase5);
-  console.log(phase6);
-  console.log(spiderverse);
-  console.log(xmen);
-  console.log(allMovies);
+  const collection = {
+    mcuMovies: allMovies.filter((movie) => movie.is_mcu),
+    phase1: allMovies.filter((movie) => movie.phase === 1),
+    phase2: allMovies.filter((movie) => movie.phase === 2),
+    phase3: allMovies.filter((movie) => movie.phase === 3),
+    phase4: allMovies.filter((movie) => movie.phase === 4),
+    phase5: allMovies.filter((movie) => movie.phase === 5),
+    phase6: allMovies.filter((movie) => movie.phase === 6),
+    xmen: allMovies.filter((movie) => movie.continuity === "X-Men Universe"),
+    spiderverse: allMovies.filter(
+      (movie) => movie.continuity === "Sony Spider-Man Universe",
+    ),
+  };
+  generateMoviecards(collection[name] || allMovies);
 }
 
-function generateMoviecards(data) {}
+function generateMoviecards(data) {
+  data.forEach((movie) => {
+    console.log(movie);
+    const poster = movie.cover_url ? ` <img src="${movie.cover_url}">` : "";
+    const title = movie.title;
+    const director = movie.directed_by;
+    const duration = movie.duration;
+    const continuity = movie.continuity;
+    const universe = movie.multiverse_designation || null;
+    const overview = movie.overview;
+    const released = movie.release_date;
+    const released_year = movie.release_date.split("-")[0];
+    const saga = movie.saga;
+    const studio = movie.studio;
+
+    const movieCard = document.createElement("div");
+    movieCard.classList.add("card");
+    movieCard.innerHTML = `
+        <div class="profile">
+            <div class="image">
+                ${poster}
+            </div>
+            <div class="overlay"></div>
+        </div>
+        <div class="desc">
+            <div class="movieDetail">
+                <h3>${title}</h3>
+            </div>
+            <div class="movieInfo"></div>
+        </div>
+    `;
+    movieWrapper.appendChild(movieCard);
+  });
+}
 export { fetchData };

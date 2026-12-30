@@ -8,4 +8,4 @@ const toggleBtn = document.getElementById("navToggle");
 toggleBtn.addEventListener("click", () => {
   nav.classList.toggle("active");
 });
-fetchData();
+fetchData("phase2");
