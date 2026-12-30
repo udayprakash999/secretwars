@@ -1,6 +1,8 @@
 const movieUrl = `https://mcuapi.up.railway.app/api/v1/movies?page=1&limit=100`;
 const showsUrl = `https://mcuapi.up.railway.app/api/v1/tvshows?page=1&limit=100`;
 const upcoming = `https://mcuapi.up.railway.app/api/v1/upcoming`;
+const doomsdayURL = `https://mcuapi.up.railway.app/api/v1/search?q=doomsday`;
+const doomsdayOverview = document.querySelector(".hero-overview");
 const movieWrapper = document.getElementById("movieWrapper");
 const upcomingWrapper = document.getElementById("upcomingWrapper");
 
@@ -118,4 +120,12 @@ function generateUpcoming(data) {
   });
 }
 
-export { fetchData, fetchUpcoming };
+async function fetchDoomsday() {
+  const doomData = await fetchUrl(doomsdayURL);
+  const overview = doomData[0].overview;
+  doomsdayOverview.innerHTML = `
+    <p>${overview}</p>
+  `;
+}
+
+export { fetchData, fetchUpcoming, fetchDoomsday };

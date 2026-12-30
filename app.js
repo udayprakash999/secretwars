@@ -1,7 +1,11 @@
-// import { fetchData, fetchUpcoming } from "./scripts/fetchData.js";
-// import counterWrapper from "./scripts/secretwarsCounter.js";
+import {
+  fetchData,
+  fetchDoomsday,
+  fetchUpcoming,
+} from "./scripts/fetchData.js";
+import counterWrapper from "./scripts/secretwarsCounter.js";
 
-// counterWrapper();
+counterWrapper();
 
 // nav
 const nav = document.querySelector("nav");
@@ -31,6 +35,9 @@ heroBtns.forEach((btn) => {
     console.log(btn.dataset.tag);
   });
 });
+
+fetchDoomsday();
+
 // doomsdayBtn.addEventListener("click", () => {
 // });
 // secretWarsBtn.addEventListener("click", () => {

@@ -18,7 +18,6 @@ export default function counterWrapper() {
     const hours = Math.floor((timeLeft / (1000 * 60 * 60)) % 24);
     const mins = Math.floor((timeLeft / (1000 * 60)) % 60);
     const sec = Math.floor((timeLeft / 1000) % 60);
-    // console.log(days, hours, mins, sec);
     daysSpan.textContent = days;
     hourSpan.textContent = hours;
     minSpan.textContent = mins;
