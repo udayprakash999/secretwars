@@ -1,3 +1,69 @@
-@import url("./styles/global.css");
-@import url("./styles/wrapper.css");
-@import url("./styles/app.css");
+/* @import url("./styles/global.css"); */
+/* @import url("./styles/wrapper.css");
+@import url("./styles/app.css"); */
+
+/* Global CSS */
+:root {
+  --background: #010101;
+  --color: #fefefe;
+  --accent: #bf340b;
+  --accent-hover: orangered;
+  --highlight: gold;
+  --muted: rgba(255, 255, 255, 0.3);
+}
+* {
+  margin: 0%;
+  padding: 0%;
+  box-sizing: border-box;
+  text-decoration: none;
+  color: inherit;
+}
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow-x: hidden;
+  background: var(--background);
+  color: var(--color);
+}
+/* nav */
+.navIcon {
+  width: 2rem;
+  height: 2rem;
+  position: fixed;
+  right: 2.5%;
+  top: 2.5%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  z-index: 9000;
+}
+.navIcon span {
+  width: 100%;
+  height: 2px;
+  background: var(--color);
+}
+nav {
+  width: 100%;
+  height: 100vh;
+  position: fixed;
+  inset: 0;
+  top: -100vh;
+  z-index: 8000;
+  background: url("../assets/navbg.jpg");
+  background-size: 100% 100%;
+  background-attachment: fixed;
+  transition: all 0.5s ease-in-out;
+}
+nav.active {
+  top: 0;
+}
+.navbar {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(2px);
+}

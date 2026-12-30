@@ -1,21 +1,21 @@
-import { fetchData, fetchUpcoming } from "./scripts/fetchData.js";
-import counterWrapper from "./scripts/secretwarsCounter.js";
+// import { fetchData, fetchUpcoming } from "./scripts/fetchData.js";
+// import counterWrapper from "./scripts/secretwarsCounter.js";
 
-counterWrapper();
+// counterWrapper();
 
-const nav = document.getElementById("nav");
-const toggleBtn = document.getElementById("navToggle");
-toggleBtn.addEventListener("click", () => {
+const nav = document.querySelector("nav");
+const navIcon = document.getElementById("navIcon");
+navIcon.addEventListener("click", () => {
   nav.classList.toggle("active");
 });
 
-const movieTabs = document.querySelectorAll(".movieTab");
-movieTabs.forEach((tab) => {
-  tab.addEventListener("click", () => {
-    const tabId = tab.dataset.tab;
-    console.log(tabId);
-    fetchData(tabId);
-  });
-});
-fetchData("phase1");
-fetchUpcoming();
+// const movieTabs = document.querySelectorAll(".movieTab");
+// movieTabs.forEach((tab) => {
+//   tab.addEventListener("click", () => {
+//     const tabId = tab.dataset.tab;
+//     console.log(tabId);
+//     fetchData(tabId);
+//   });
+// });
+// fetchData("phase1");
+// fetchUpcoming();
