@@ -45,3 +45,20 @@ main {
   height: 15%;
   background: black;
 }
+
+/* Upcoming Timeline */
+#upcomingWrapper {
+  width: 100%;
+  display: flex;
+  gap: 2rem;
+  padding: 1rem 2rem;
+}
+.upcomingCard {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--muted);
+}
+.upcomingCard img {
+  width: 100%;
+  height: auto;
+}

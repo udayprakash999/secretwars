@@ -2,6 +2,7 @@ const movieUrl = `https://mcuapi.up.railway.app/api/v1/movies?page=1&limit=100`;
 const showsUrl = `https://mcuapi.up.railway.app/api/v1/tvshows?page=1&limit=100`;
 const upcoming = `https://mcuapi.up.railway.app/api/v1/upcoming`;
 const movieWrapper = document.getElementById("movieWrapper");
+const upcomingWrapper = document.getElementById("upcomingWrapper");
 
 async function fetchUrl(url) {
   try {
@@ -90,7 +91,31 @@ function generateMoviecards(data) {
 
 async function fetchUpcoming() {
   const upcomingData = await fetchUrl(upcoming);
-  console.log(upcomingData);
+  generateUpcoming(upcomingData);
+}
+function generateUpcoming(data) {
+  upcomingWrapper.innerHTML = "";
+  data.forEach((movie) => {
+    const type = movie.type;
+    const title = movie.title;
+    const cover = movie.cover_url ? `<img src=${movie.cover_url}>` : "";
+    const release = movie.release_date;
+    const upcomingCard = document.createElement("div");
+    upcomingCard.classList.add("upcomingCard");
+    upcomingCard.innerHTML = `
+  <div class="upcomingPoster">
+  <div class="upcomingImage">
+    ${cover}
+    </div>
+    <div class="upcomingOverlay"></div>
+    </div>
+    <div class="upcomingDetail">
+    <span>${type}</span>
+    <h3>${title}</h3>
+    </div>
+    `;
+    upcomingWrapper.appendChild(upcomingCard);
+  });
 }
 
 export { fetchData, fetchUpcoming };
