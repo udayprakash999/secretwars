@@ -1,28 +1,35 @@
-const url = `https://mcuapi.up.railway.app/api/v1/movies?page=1&limit=100`;
+const movieUrl = `https://mcuapi.up.railway.app/api/v1/movies?page=1&limit=100`;
+const showsUrl = `https://mcuapi.up.railway.app/api/v1/tvshows?page=1&limit=100`;
 const movieWrapper = document.getElementById("movieWrapper");
 async function fetchData(name) {
   console.log(name);
 
-  const response = await fetch(url);
-  const result = await response.json();
-  //   const  = result.data;
-  const allMovies = [...result.data]
+  const movieResponse = await fetch(movieUrl);
+  const movieResult = await movieResponse.json();
+  const showsResponse = await fetch(showsUrl);
+  const showsResult = await showsResponse.json();
+  console.log(showsResult, movieResult);
+  const allMovies = movieResult.data;
+  const allShows = showsResult.data;
+  const allData = [...allMovies, ...allShows];
+
+  const marvelData = [...allData]
     .sort((a, b) => new Date(a.release_date) - new Date(b.release_date))
     .filter((movie) => movie.release_date !== null);
   const collection = {
-    mcuMovies: allMovies.filter((movie) => movie.is_mcu),
-    phase1: allMovies.filter((movie) => movie.phase === 1),
-    phase2: allMovies.filter((movie) => movie.phase === 2),
-    phase3: allMovies.filter((movie) => movie.phase === 3),
-    phase4: allMovies.filter((movie) => movie.phase === 4),
-    phase5: allMovies.filter((movie) => movie.phase === 5),
-    phase6: allMovies.filter((movie) => movie.phase === 6),
-    xmen: allMovies.filter((movie) => movie.continuity === "X-Men Universe"),
-    spiderverse: allMovies.filter(
+    mcuMovies: marvelData.filter((movie) => movie.is_mcu),
+    phase1: marvelData.filter((movie) => movie.phase === 1),
+    phase2: marvelData.filter((movie) => movie.phase === 2),
+    phase3: marvelData.filter((movie) => movie.phase === 3),
+    phase4: marvelData.filter((movie) => movie.phase === 4),
+    phase5: marvelData.filter((movie) => movie.phase === 5),
+    phase6: marvelData.filter((movie) => movie.phase === 6),
+    xmen: marvelData.filter((movie) => movie.continuity === "X-Men Universe"),
+    spiderverse: marvelData.filter(
       (movie) => movie.continuity === "Sony Spider-Man Universe",
     ),
   };
-  generateMoviecards(collection[name] || allMovies);
+  generateMoviecards(collection[name] || marvelData);
 }
 
 function generateMoviecards(data) {
