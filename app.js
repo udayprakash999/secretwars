@@ -8,4 +8,13 @@ const toggleBtn = document.getElementById("navToggle");
 toggleBtn.addEventListener("click", () => {
   nav.classList.toggle("active");
 });
-fetchData("phase2");
+
+const movieTabs = document.querySelectorAll(".movieTab");
+movieTabs.forEach((tab) => {
+  tab.addEventListener("click", () => {
+    const tabId = tab.dataset.tab;
+    console.log(tabId);
+    fetchData(tabId);
+  });
+});
+fetchData();

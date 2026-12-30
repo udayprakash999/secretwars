@@ -26,6 +26,7 @@ async function fetchData(name) {
 }
 
 function generateMoviecards(data) {
+  movieWrapper.innerHTML = "";
   data.forEach((movie) => {
     console.log(movie);
     const poster = movie.cover_url ? ` <img src="${movie.cover_url}">` : "";
