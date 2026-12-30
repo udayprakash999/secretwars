@@ -8,7 +8,13 @@
   </head>
   <body>
     <nav>
-      <div class="navbar"></div>
+      <div class="navbar">
+        <div class="navLinks">
+          <div class="navLink"><a href="">Home</a></div>
+          <div class="navLink"><a href="">Timeline</a></div>
+          <div class="navLink"><a href="">Upcoming</a></div>
+        </div>
+      </div>
     </nav>
     <div class="dataModal"></div>
     <div id="app">
@@ -17,8 +23,12 @@
         <span></span>
       </div>
       <header>
-        <div class="hero" id="secretWars"></div>
-        <div class="hero" id="doomsday"></div>
+        <div class="hero secretWars activeHero" id="secretWars">
+          <button class="heroBtn" data-tag="doom">doom</button>
+        </div>
+        <div class="hero doomsday" id="doomsday">
+          <button class="heroBtn" data-tag="sw">sw</button>
+        </div>
       </header>
       <main></main>
       <footer></footer>

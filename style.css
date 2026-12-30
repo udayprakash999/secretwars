@@ -64,6 +64,63 @@ nav.active {
   width: 100%;
   height: 100%;
   position: relative;
-  background: rgba(0, 0, 0, 0.5);
+  background: radial-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 1));
   backdrop-filter: blur(2px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.navLinks {
+  width: 80%;
+  font-size: 3rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+}
+.navLink {
+  font-size: 4rem;
+  text-transform: uppercase;
+  font-weight: 800;
+  text-shadow: 1px 1px 2px black;
+}
+.navLink:hover {
+  color: var(--accent);
+}
+
+/* Header */
+
+header {
+  width: 100%;
+  height: 100vh;
+}
+.hero {
+  width: 100%;
+  height: 100vh;
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 1s ease-in-out;
+}
+.hero.secretWars {
+  left: -100%;
+  background-color: blue;
+}
+.hero.doomsday {
+  left: 100%;
+  background: url("./assets/doomsdayBG.jpg");
+  background-size: 100% auto;
+  background-origin: center;
+  background-attachment: fixed;
+}
+.activeHero {
+  z-index: 200;
+  left: 0% !important;
+}
+.hero button {
+  padding: 1rem 2rem;
+  color: black;
 }
