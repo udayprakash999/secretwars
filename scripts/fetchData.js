@@ -1,22 +1,44 @@
 const movieUrl = `https://mcuapi.up.railway.app/api/v1/movies?page=1&limit=100`;
 const showsUrl = `https://mcuapi.up.railway.app/api/v1/tvshows?page=1&limit=100`;
+const upcoming = `https://mcuapi.up.railway.app/api/v1/upcoming`;
 const movieWrapper = document.getElementById("movieWrapper");
+
+async function fetchUrl(url) {
+  try {
+    const response = await fetch(url);
+    if (!response.ok) {
+      return new Error("Could not fetch data!");
+    }
+    const result = await response.json();
+    return result.data;
+  } catch (error) {
+    console.error("Coult not fetch data:", error);
+  }
+}
+
 async function fetchData(name) {
-  console.log(name);
+  const movieResult = await fetchUrl(movieUrl);
+  const showsResult = await fetchUrl(showsUrl);
 
-  const movieResponse = await fetch(movieUrl);
-  const movieResult = await movieResponse.json();
-  const showsResponse = await fetch(showsUrl);
-  const showsResult = await showsResponse.json();
-  console.log(showsResult, movieResult);
-  const allMovies = movieResult.data;
-  const allShows = showsResult.data;
+  const allMovies = movieResult
+    .sort((a, b) => new Date(a.release_date) - new Date(b.release_date))
+    .filter((movie) => movie.release_date !== null)
+    .filter((movie) => movie.cover_url !== null);
+  const allShows = showsResult
+    .sort((a, b) => new Date(a.release_date) - new Date(b.release_date))
+    .filter((movie) => movie.release_date !== null)
+    .filter((movie) => movie.is_mcu)
+    .filter((movie) => movie.cover_url !== null);
   const allData = [...allMovies, ...allShows];
-
   const marvelData = [...allData]
     .sort((a, b) => new Date(a.release_date) - new Date(b.release_date))
-    .filter((movie) => movie.release_date !== null);
+    .filter((movie) => movie.release_date !== null)
+    .filter((movie) => movie.cover_url !== null);
   const collection = {
+    movies: allMovies
+      .sort((a, b) => new Date(a.release_date) - new Date(b.release_date))
+      .filter((movie) => movie.release_date !== null),
+    shows: allShows,
     mcuMovies: marvelData.filter((movie) => movie.is_mcu),
     phase1: marvelData.filter((movie) => movie.phase === 1),
     phase2: marvelData.filter((movie) => movie.phase === 2),
@@ -31,11 +53,9 @@ async function fetchData(name) {
   };
   generateMoviecards(collection[name] || marvelData);
 }
-
 function generateMoviecards(data) {
   movieWrapper.innerHTML = "";
   data.forEach((movie) => {
-    console.log(movie);
     const poster = movie.cover_url ? ` <img src="${movie.cover_url}">` : "";
     const title = movie.title;
     const director = movie.directed_by;
@@ -67,4 +87,10 @@ function generateMoviecards(data) {
     movieWrapper.appendChild(movieCard);
   });
 }
-export { fetchData };
+
+async function fetchUpcoming() {
+  const upcomingData = await fetchUrl(upcoming);
+  console.log(upcomingData);
+}
+
+export { fetchData, fetchUpcoming };

@@ -1,4 +1,4 @@
-import { fetchData } from "./scripts/fetchData.js";
+import { fetchData, fetchUpcoming } from "./scripts/fetchData.js";
 import counterWrapper from "./scripts/secretwarsCounter.js";
 
 counterWrapper();
@@ -17,4 +17,5 @@ movieTabs.forEach((tab) => {
     fetchData(tabId);
   });
 });
-fetchData();
+fetchData("phase1");
+fetchUpcoming();
