@@ -69,8 +69,54 @@ section {
   justify-content: flex-end;
   padding: 1rem 0.5rem;
   transition: all 0.5s ease-in-out;
-  transform-origin: bottom;
+  transform-origin: center bottom;
 }
 .movieCard:hover .desc {
   background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 1));
+}
+
+/* upcomingTimeline */
+
+#upcomingWrapper {
+  padding: 2rem 4rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  border-radius: 1rem;
+}
+.upcomingCard {
+  width: 31%;
+  padding: 1rem;
+  border-radius: 1rem;
+  aspect-ratio: 16/9;
+  border: 1px solid var(--muted);
+  position: relative;
+}
+.upcomingCard .upcomingPoster {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+.upcomingPoster .upcomingImage {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+}
+.upcomingImage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.upcomingPoster .upcomingOverlay {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.9));
+}
+.upcomingDetail {
+  position: absolute;
+  bottom: 0.5rem;
+}
+.upcomingDetail span{
+  text-transform: capitalize;
 }
