@@ -1,31 +1,6 @@
-/* @import url("./styles/global.css"); */
+@import url("./styles/global.css");
 /* @import url("./styles/wrapper.css");
 @import url("./styles/app.css"); */
-
-/* Global CSS */
-:root {
-  --background: #010101;
-  --color: #fefefe;
-  --accent: #bf340b;
-  --accent-hover: orangered;
-  --highlight: gold;
-  --muted: rgba(255, 255, 255, 0.3);
-}
-* {
-  margin: 0%;
-  padding: 0%;
-  box-sizing: border-box;
-  text-decoration: none;
-  color: inherit;
-}
-html,
-body {
-  width: 100%;
-  height: 100%;
-  overflow-x: hidden;
-  background: var(--background);
-  color: var(--color);
-}
 /* nav */
 .navIcon {
   width: 2rem;
@@ -167,6 +142,7 @@ header {
   border-radius: 1.5rem;
   background: rgba(0, 0, 0, 0.4);
   box-shadow: inset -1px -1px 2px rgba(255, 255, 255, 0.1);
+  text-transform: capitalize;
 }
 .counterBox span {
   font-size: 3rem;
@@ -190,11 +166,16 @@ header {
 .doomsdayTag {
   background: rgba(52, 253, 102, 0.115);
 }
+.doomsdayTag span {
+  margin-bottom: 0.5rem;
+}
+.doomsdayTag p {
+  opacity: 0.7;
+}
 .heroSwiper {
   width: 100%;
   display: flex;
   padding: 0 3rem;
-  position: relative;
 }
 .hero.secretWars .heroSwiper {
   justify-content: flex-end;
@@ -203,9 +184,6 @@ header {
   justify-content: flex-start;
 }
 .heroSwiper button {
-  position: absolute;
-  left: 2.5%;
-  bottom: 2.5%;
   padding: 0.5rem 2.5rem;
   color: var(--color);
   background: none;
@@ -213,9 +191,55 @@ header {
   box-shadow: 1px 1px 8px rgba(255, 255, 255, 0.2);
   border-radius: 1rem;
 }
-
+.heroCta {
+  display: flex;
+  gap: 1rem;
+}
+.heroCta a {
+  padding: 0.5rem 1.25rem;
+  border: 1px solid var(--muted);
+  border-radius: 1rem;
+  transition: all 0.5s ease-in-out;
+}
+.heroCta a:hover {
+  padding: 0.5rem 1.75rem;
+}
 /* main */
+header {
+  display: none;
+}
 main {
   width: 100%;
-  height: 200vh;
+}
+section {
+  width: 100%;
+  padding: 2rem;
+  height: 100vh;
+  overflow-y: hidden;
+}
+.sectionWrapper {
+  width: 100%;
+  margin: auto;
+}
+.sectionHeading h2 {
+  font-size: 3rem;
+}
+.sectionNav {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 0rem;
+  border-top: 1px solid var(--muted);
+  /* border-bottom: 1px solid var(--muted); */
+}
+.movieTab {
+  padding: 0.35rem 1rem;
+  border: 1px solid var(--muted);
+  border-radius: 1.5rem;
+}
+#movieWrapper {
+  overflow-y: auto;
+  height: 80vh;
+  padding: 2rem 0.5rem;
 }
