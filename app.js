@@ -43,13 +43,13 @@ fetchDoomsday();
 // secretWarsBtn.addEventListener("click", () => {
 // });
 
-// const movieTabs = document.querySelectorAll(".movieTab");
-// movieTabs.forEach((tab) => {
-//   tab.addEventListener("click", () => {
-//     const tabId = tab.dataset.tab;
-//     console.log(tabId);
-//     fetchData(tabId);
-//   });
-// });
-// fetchData("phase1");
-// fetchUpcoming();
+const movieTabs = document.querySelectorAll(".movieTab");
+movieTabs.forEach((tab) => {
+  tab.addEventListener("click", () => {
+    const tabId = tab.dataset.tab;
+    console.log(tabId);
+    fetchData(tabId);
+  });
+});
+fetchData("phase1");
+fetchUpcoming();

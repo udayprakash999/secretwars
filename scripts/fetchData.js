@@ -72,7 +72,7 @@ function generateMoviecards(data) {
     const studio = movie.studio;
 
     const movieCard = document.createElement("div");
-    movieCard.classList.add("card");
+    movieCard.classList.add("movieCard");
     movieCard.innerHTML = `
         <div class="profile">
             <div class="image">
