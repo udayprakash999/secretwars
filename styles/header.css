@@ -1,6 +1,4 @@
-
 /* Header */
-
 header {
   width: 100%;
   height: 100vh;
@@ -20,14 +18,14 @@ header {
   left: -100%;
   background: black;
   background-size: 100% 100%;
-  background: url("./assets/swBg.jpg");
+  background: url("../assets/swBg.jpg");
   background-size: 100% auto;
   background-origin: center;
   background-attachment: fixed;
 }
 .hero.doomsday {
   left: 100%;
-  background: url("./assets/doomsdayBG.jpg");
+  background: url("../assets/doomsdayBG.jpg");
   background-size: 100% auto;
   background-origin: center;
   background-attachment: fixed;

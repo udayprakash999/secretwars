@@ -11,16 +11,6 @@
   --display: "Sora", sans-serif;
   --text: "Inter", sans-serif;
 }
-
-/* Global CSS */
-:root {
-  --background: #010101;
-  --color: #fefefe;
-  --accent: #bf340b;
-  --accent-hover: orangered;
-  --highlight: gold;
-  --muted: rgba(255, 255, 255, 0.3);
-}
 * {
   margin: 0%;
   padding: 0%;
@@ -36,6 +26,7 @@ body {
   background: var(--background);
   color: var(--color);
   font-family: var(--text);
+  scroll-behavior: smooth;
 }
 h1,
 h2,

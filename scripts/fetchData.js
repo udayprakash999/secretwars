@@ -10,12 +10,12 @@ async function fetchUrl(url) {
   try {
     const response = await fetch(url);
     if (!response.ok) {
-      return new Error("Could not fetch data!");
+      throw new Error("Could not fetch data!");
     }
     const result = await response.json();
     return result.data;
   } catch (error) {
-    console.error("Coult not fetch data:", error);
+    console.error("Could not fetch data:", error);
   }
 }
 
@@ -82,9 +82,9 @@ function generateMoviecards(data) {
         </div>
         <div class="desc">
             <div class="movieDetail">
+            <span class="movieYear">${released_year}</span>
                 <h3>${title}</h3>
             </div>
-            <div class="movieInfo"></div>
         </div>
     `;
     movieWrapper.appendChild(movieCard);
@@ -92,7 +92,9 @@ function generateMoviecards(data) {
 }
 
 async function fetchUpcoming() {
-  const upcomingData = await fetchUrl(upcoming);
+  const data = await fetchUrl(upcoming);
+  const upcomingData = data.filter((movie) => movie.cover_url !== null);
+  console.log(upcomingData);
   generateUpcoming(upcomingData);
 }
 function generateUpcoming(data) {
@@ -100,7 +102,7 @@ function generateUpcoming(data) {
   data.forEach((movie) => {
     const type = movie.type;
     const title = movie.title;
-    const cover = movie.cover_url ? `<img src=${movie.cover_url}>` : "";
+    const cover = movie.cover_url ? `<img src="${movie.cover_url}">` : "";
     const release = movie.release_date;
     const upcomingCard = document.createElement("div");
     upcomingCard.classList.add("upcomingCard");
